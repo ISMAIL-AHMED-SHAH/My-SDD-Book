@@ -1,0 +1,52 @@
+{
+  "security": {
+    "auth": {
+      "selectedType": "oauth-personal"
+    }
+  },
+  "mcpServers": {
+    "github": {
+      "httpUrl": "https://api.githubcopilot.com/mcp/",
+      "headers": {
+        "Authorization": "${GITHUB_TOKEN}"
+      },
+      "timeout": 5000
+    },
+        "context7": {
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp"],
+      "env": {
+        "CONTEXT7_API_KEY": "CONTEXT7_API_KEY"
+      }
+    },
+        "inputs": [
+      {
+        "type": "promptString",
+        "id": "qdrantUrl",
+        "description": "Qdrant URL"
+      },
+      {
+        "type": "promptString",
+        "id": "qdrantApiKey",
+        "description": "Qdrant API Key",
+        "password": true
+      },
+      {
+        "type": "promptString",
+        "id": "collectionName",
+        "description": "Collection Name"
+      }
+    ],
+    "servers": {
+      "qdrant": {
+        "command": "uvx",
+        "args": ["mcp-server-qdrant"],
+        "env": {
+          "QDRANT_URL": "${QDRANT_URL}",
+          "QDRANT_API_KEY": "${QDRANT_API_KEY}",
+          "COLLECTION_NAME": "${input:collectionName}"
+        }
+      }
+    }
+  }
+}
